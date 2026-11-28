@@ -28,6 +28,7 @@ public class Song {
         return link;
     }
 
+    @Override
     public String toString() {
         return "Title: " + title + " Artist: " + artist + " Difficulty: " + 
             difficulty + " Link: " + link;
