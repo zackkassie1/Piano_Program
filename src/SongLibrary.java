@@ -35,6 +35,10 @@ public class SongLibrary {
     }
 
     public void filterByDifficulty(String difficulty) {
+        if (difficulty == null || difficulty.isBlank()) {
+            IO.println("Please enter a difficulty level.");
+            return;
+        }
         ArrayList<Song> filteredSongs = new ArrayList<>();
         for (Song song : songs) {
             if (song.getDifficulty().equalsIgnoreCase(difficulty)) {
@@ -59,7 +63,6 @@ public class SongLibrary {
         }
 
         ArrayList<Song> filteredSongs = new ArrayList<>();
-
         for (Song song : songs) {
             if (song.getTitle().toLowerCase().contains(title.toLowerCase())) {
                 filteredSongs.add(song);
@@ -76,6 +79,11 @@ public class SongLibrary {
     }
 
     public void displaySongs() {
+        if (songs.isEmpty()) {
+            IO.println("No songs available.");
+            return;
+        }
+
         for (int i = 0; i < songs.size(); i++) {
             IO.println(songs.get(i).toString());
         }
