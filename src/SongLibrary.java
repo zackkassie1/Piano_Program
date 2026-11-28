@@ -17,6 +17,9 @@ public class SongLibrary {
             br.readLine();
             while ((line = br.readLine()) != null) {
                 String[] values = line.split(",");
+                if (values.length != 4) {
+                    continue;
+                }
                 String title = values[0];
                 String artist = values[1];
                 String difficulty = values[2];
@@ -26,7 +29,7 @@ public class SongLibrary {
             }
 
         } catch (IOException e) {
-            e.printStackTrace();
+            IO.println("Unable to load songs from file");
         }
 
     }
@@ -69,6 +72,12 @@ public class SongLibrary {
         IO.println("Songs with title: " + title);
         for (int i = 0; i < filteredSongs.size(); i++) {
             IO.println(filteredSongs.get(i).toString());
+        }
+    }
+
+    public void displaySongs() {
+        for (int i = 0; i < songs.size(); i++) {
+            IO.println(songs.get(i).toString());
         }
     }
 
