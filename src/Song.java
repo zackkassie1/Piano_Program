@@ -1,0 +1,39 @@
+public class Song {
+    private String title;
+    private String artist;
+    private String difficulty;
+    private String link;
+
+    public Song(String title, String artist, String difficulty, String link) {
+        this.title = title;
+        this.artist = artist;
+        this.difficulty = difficulty;
+        this.link = link;
+
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getArtist() {
+        return artist;
+    }
+
+    public String getDifficulty() {
+        return difficulty;
+    }
+
+    public String getLink() {
+        return link;
+    }
+
+    public String toString() {
+        return "Title: " + title + " Artist: " + artist + " Difficulty: " + 
+            difficulty + " Link: " + link;
+    }
+
+
+
+
+}
