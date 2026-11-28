@@ -48,4 +48,28 @@ public class SongLibrary {
         }
 
     }
+
+    public void searchByTitle(String title) {
+        if (title == null || title.isBlank()) {
+            IO.println("Please enter a song title.");
+            return;
+        }
+
+        ArrayList<Song> filteredSongs = new ArrayList<>();
+
+        for (Song song : songs) {
+            if (song.getTitle().toLowerCase().contains(title.toLowerCase())) {
+                filteredSongs.add(song);
+            }
+        }
+        if (filteredSongs.isEmpty()) {
+            IO.println("No songs found with title: " + title);
+            return;
+        }
+        IO.println("Songs with title: " + title);
+        for (int i = 0; i < filteredSongs.size(); i++) {
+            IO.println(filteredSongs.get(i).toString());
+        }
+    }
+
 }
