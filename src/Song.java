@@ -30,11 +30,8 @@ public class Song {
 
     @Override
     public String toString() {
-        return "Title: " + title + " Artist: " + artist + " Difficulty: " + 
-            difficulty + " Link: " + link;
+        return "\nTitle: " + title + "\nArtist: " + artist + "\nDifficulty: " +
+                difficulty + "\nLink: " + link;
     }
-
-
-
 
 }

@@ -23,12 +23,28 @@ public class SongLibrary {
                 String link = values[3];
                 Song song = new Song(title, artist, difficulty, link);
                 songs.add(song);
-                IO.println(song.toString());
             }
-            IO.println(songs.size());
 
         } catch (IOException e) {
             e.printStackTrace();
+        }
+
+    }
+
+    public void filterByDifficulty(String difficulty) {
+        ArrayList<Song> filteredSongs = new ArrayList<>();
+        for (Song song : songs) {
+            if (song.getDifficulty().equalsIgnoreCase(difficulty)) {
+                filteredSongs.add(song);
+            }
+        }
+        if (filteredSongs.isEmpty()) {
+            IO.println("No songs found with difficulty: " + difficulty);
+            return;
+        }
+        IO.println(difficulty.toUpperCase() + " songs:");
+        for (int i = 0; i < filteredSongs.size(); i++) {
+            IO.println(filteredSongs.get(i).toString());
         }
 
     }
