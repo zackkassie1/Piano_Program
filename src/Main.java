@@ -1,9 +1,11 @@
 public class Main {
     public static void main(String[] args) {
+        // Loads the songs and saved songs.
         SongLibrary songLibrary = new SongLibrary();
         songLibrary.loadSongs();
         songLibrary.loadSavedSongs();
 
+        // Keeps running until the user chooses to exit the program.
         while (true) {
             IO.println();
             IO.println("===== Piano Program =====");

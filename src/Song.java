@@ -1,3 +1,4 @@
+// Represents a song with its title, artist, difficulty, and link.
 public class Song {
     private String title;
     private String artist;

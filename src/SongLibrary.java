@@ -6,6 +6,8 @@ import java.io.FileWriter;
 import java.io.BufferedWriter;
 import java.io.FileNotFoundException;
 
+
+// Manages the songs in the library, including loading, filtering, searching, saving, and displaying songs.
 public class SongLibrary {
     private ArrayList<Song> songs;
     private ArrayList<Song> savedSongs;
@@ -16,12 +18,15 @@ public class SongLibrary {
     }
 
     public void loadSongs() {
+        // Clears the existing songs to prevent duplicates when reloading the library.
         songs.clear();
         try (BufferedReader br = new BufferedReader(new FileReader("data/songs.csv"))) {
             String line;
+            // Skips the header line in the csv file.
             br.readLine();
             while ((line = br.readLine()) != null) {
                 String[] values = line.split(",");
+                // Ensures that the line has exactly 4 values (title, artist, difficulty, link).
                 if (values.length != 4) {
                     continue;
                 }
@@ -69,6 +74,7 @@ public class SongLibrary {
 
         ArrayList<Song> filteredSongs = new ArrayList<>();
         for (Song song : songs) {
+            // Allows search with partial title matches, ignoring case sensitivity.
             if (song.getTitle().toLowerCase().contains(title.toLowerCase())) {
                 filteredSongs.add(song);
             }
@@ -100,7 +106,9 @@ public class SongLibrary {
             return;
         }
         for (int i = 0; i < songs.size(); i++) {
+            // Requires an full name match for the search to save the song, ignoring case sensitivity.
             if (songs.get(i).getTitle().equalsIgnoreCase(title)) {
+                // Prevents the same song from being saved multiple times.
                 for (Song savedSong : savedSongs) {
                     if (savedSong.getTitle().equalsIgnoreCase(title)) {
                         IO.println("Song already saved: " + title);
@@ -109,6 +117,7 @@ public class SongLibrary {
                 }
                 Song song = songs.get(i);
                 savedSongs.add(song);
+                // Adds the newly saved song to the saved_songs.csv file after every save.
                 writeSavedSongs();
                 IO.println("Song saved: " + title);
                 return;
@@ -131,6 +140,7 @@ public class SongLibrary {
     }
 
     public void writeSavedSongs() {
+        // Overwrites the saved_songs.csv file with the current list of saved songs to ensure it shows the latest state.
         try (BufferedWriter bw = new BufferedWriter(new FileWriter("data/saved_songs.csv"))) {
             for (Song song : savedSongs) {
                 String line = song.getTitle() + "," + song.getArtist() + "," + song.getDifficulty() + ","
@@ -160,7 +170,8 @@ public class SongLibrary {
                 savedSongs.add(song);
             }
         } catch (FileNotFoundException e) {
-
+            // If the saved_songs.csv file does not exist, it will be created when a song is saved.
+            IO.println("No saved songs found. A new saved_songs.csv file will be created when you save a song.");
         } catch (IOException e) {
             IO.println("Unable to load saved songs from file");
         }
