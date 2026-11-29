@@ -2,12 +2,17 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.io.FileWriter;
+import java.io.BufferedWriter;
+import java.io.FileNotFoundException;
 
 public class SongLibrary {
     private ArrayList<Song> songs;
+    private ArrayList<Song> savedSongs;
 
     public SongLibrary() {
         songs = new ArrayList<>();
+        savedSongs = new ArrayList<>();
     }
 
     public void loadSongs() {
@@ -86,6 +91,78 @@ public class SongLibrary {
 
         for (int i = 0; i < songs.size(); i++) {
             IO.println(songs.get(i).toString());
+        }
+    }
+
+    public void saveSong(String title) {
+        if (title == null || title.isBlank()) {
+            IO.println("Add title");
+            return;
+        }
+        for (int i = 0; i < songs.size(); i++) {
+            if (songs.get(i).getTitle().equalsIgnoreCase(title)) {
+                for (Song savedSong : savedSongs) {
+                    if (savedSong.getTitle().equalsIgnoreCase(title)) {
+                        IO.println("Song already saved: " + title);
+                        return;
+                    }
+                }
+                Song song = songs.get(i);
+                savedSongs.add(song);
+                writeSavedSongs();
+                IO.println("Song saved: " + title);
+                return;
+            }
+        }
+        IO.println("Song not found: " + title);
+
+    }
+
+    public void displaySavedSongs() {
+        if (savedSongs.isEmpty()) {
+            IO.println("No saved songs.");
+            return;
+        }
+
+        IO.println("Saved Songs:");
+        for (int i = 0; i < savedSongs.size(); i++) {
+            IO.println(savedSongs.get(i).toString());
+        }
+    }
+
+    public void writeSavedSongs() {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("data/saved_songs.csv"))) {
+            for (Song song : savedSongs) {
+                String line = song.getTitle() + "," + song.getArtist() + "," + song.getDifficulty() + ","
+                        + song.getLink();
+                bw.write(line);
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            IO.println("Unable to write saved songs.");
+        }
+    }
+
+    public void loadSavedSongs() {
+        savedSongs.clear();
+        try (BufferedReader br = new BufferedReader(new FileReader("data/saved_songs.csv"))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] values = line.split(",");
+                if (values.length != 4) {
+                    continue;
+                }
+                String title = values[0];
+                String artist = values[1];
+                String difficulty = values[2];
+                String link = values[3];
+                Song song = new Song(title, artist, difficulty, link);
+                savedSongs.add(song);
+            }
+        } catch (FileNotFoundException e) {
+
+        } catch (IOException e) {
+            IO.println("Unable to load saved songs from file");
         }
     }
 
