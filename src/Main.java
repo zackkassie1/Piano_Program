@@ -2,6 +2,7 @@ public class Main {
     public static void main(String[] args) {
         SongLibrary songLibrary = new SongLibrary();
         songLibrary.loadSongs();
+        songLibrary.loadSavedSongs();
 
         while (true) {
             IO.println();
@@ -9,7 +10,9 @@ public class Main {
             IO.println("1. View all songs");
             IO.println("2. Search by title");
             IO.println("3. Filter by difficulty");
-            IO.println("4. Exit");
+            IO.println("4. Save a song");
+            IO.println("5. View saved songs");
+            IO.println("6. Exit");
 
             String choice = IO.readln("Enter your choice: ");
             switch (choice) {
@@ -25,6 +28,13 @@ public class Main {
                     songLibrary.filterByDifficulty(difficulty);
                     break;
                 case "4":
+                    String savedTitle = IO.readln("Enter the title of the song you want to save: ");
+                    songLibrary.saveSong(savedTitle);
+                    break;
+                case "5":
+                    songLibrary.displaySavedSongs();
+                    break;
+                case "6":
                     IO.println("Exiting the program. Goodbye!");
                     return;
                 default:
