@@ -111,7 +111,7 @@ Users can copy the tutorial link into their browser to watch the piano tutorial.
 
 ## Demo
 
-Demo video link will be added here.
+[Demonstration Video](https://youtu.be/pedh_dWiU4M)
 
 ## Author
 
