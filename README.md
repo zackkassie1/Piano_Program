@@ -9,7 +9,7 @@ contain actual video tutorials that show you how to play.
 
 ## How It Works
 
-![System Diagram](https://github.com/user-attachments/assets/b7ea5b16-373c-435d-b851-58ff302fce4e)
+![System Diagram](https://github.com/user-attachments/assets/70a08dbc-1948-487a-9a42-a37d9b144836)
 
 ## Future Plans:
 - Add saved songs
